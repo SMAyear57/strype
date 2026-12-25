@@ -1,0 +1,43 @@
+#(=> Strype:1:std
+'''This is the default Strype starter project'''
+#(=> Section:Imports
+#(=> Section:Definitions
+def denToOct (pNumber ) :
+    remainders  = [] 
+    result  = "" 
+    
+    while pNumber != 0  :
+        remainders.append(pNumber % 8) 
+        pNumber  = pNumber // 8 
+    for num  in remainders[::-1]  :
+        result  = result + str(num) 
+    return int(result) 
+#print(denToOct(57))
+#################################################
+def denToBin (pNumber ) :
+    remainders  = [] 
+    result  = "" 
+    
+    while pNumber != 0  :
+        remainders.append(pNumber % 2) 
+        pNumber  = pNumber // 2 
+    for num  in remainders[::-1]  :
+        result  = result + str(num) 
+    return int(result) 
+#(=> Section:Main
+#(=> Disabled:print(denToOct(38)) 
+userNum  = -1 
+while userNum < 0 or userNum > 255  :
+    userNum  = input("enter a number between 0 and 255: ") 
+    if userNum.isdigit()  :
+        userNum  = int(userNum) 
+    else :
+        print("numeric input only") 
+        userNum  = -1 
+    
+print(f"Binary value of {userNum} is {denToBin(userNum)}") 
+#(=> Section:Testing
+def test_my_code ( ) :
+    '''Add assert statements to test your code'''
+    pass
+#(=> Section:End
